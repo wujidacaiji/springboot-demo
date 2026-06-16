@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.springbootdemo.Mapper.AccountMapper">
+
+    <resultMap id="AccountWithDetailResultMap" type="com.example.springbootdemo.entity.Account">
+        <id property="account_id" column="account_id"/>
+        <result property="user_id"  column="user_id"/>
+        <result property="category_id"  column="category_id"/>
+        <result property="money"  column="money"/>
+        <result property="account_type"  column="account_type"/>
+        <result property="mark"  column="mark"/>
+        <result property="create_time"  column="create_time"/>
+
+        <!--关联User_Info表 -->
+        <association property="user_info" javaType="com.example.springbootdemo.entity.User_Info">
+            <id property="user_id" column="user_id"/>
+            <result property="user_name" column="user_name"/>
+         </association>
+       <!--关联Category表 -->
+        <association property="category" javaType="com.example.springbootdemo.entity.Category">
+            <id property="category_id" column="category_id"/>
+            <result property="category_name" column="category_name"/>
+         </association>
+    </resultMap>
+    <!--增-->
+    <insert id="insert">
+        insert into Account(user_id, category_id,money,account_type,mark,create_time)
+        values(#{user_id},#{category_id},#{money},#{account_type},#{mark},#{create_time})
+    </insert>
+    <!--删-->
+    <delete id="deleteByAccountId">
+        delete from Account where account_id=#{account_id};
+    </delete>
+    <!--改-->
+    <update id="updateByAccountId">
+        update Account
+        set user_id=#{user_id},
+            category_id=#{category_id},
+            money=#{money},
+            account_type=#{account_type},
+            mark=#{mark},
+            create_time=#{create_time}
+        where account_id=#{account_id}
+    </update>
+    <!--根据用户id查-->
+    <select id="selectByUserIdWithDetail" resultMap="AccountWithDetailResultMap">
+        select a.account_id,
+               User_Info.user_name,
+               Category.category_name,
+               a.money,
+               a.account_type,
+               a.mark,
+               a.create_time
+        from account a
+        left join User_Info on a.user_id = User_Info.user_id
+        left join Category on a.category_id = Category.category_id
+        where a.user_id=#{user_id}
+    </select>
+    <!--根据账单id查-->
+    <select id="selectByAccountIdWithDetail" resultMap="AccountWithDetailResultMap">
+        select a.account_id,
+               User_Info.user_name,
+               Category.category_name,
+               a.money,
+               a.account_type,
+               a.mark,
+               a.create_time
+        from account a
+                 left join User_Info on a.user_id = User_Info.user_id
+                 left join Category on a.category_id = Category.category_id
+        where a.account_id=#{account_id}
+    </select>
+</mapper>

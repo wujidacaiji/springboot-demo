@@ -1,0 +1,100 @@
+# 用户模块（User_InfoController）
+
+### 1. 新增用户
+POST http://localhost:8080/User_Info/add
+Content-Type: application/json
+
+{
+  "user_name": "测试用户",
+  "password": "123456"
+}
+
+### 2. 根据ID查询用户
+GET http://localhost:8080/User_Info/get/2
+Accept: application/json
+
+### 3. 修改用户
+PUT http://localhost:8080/User_Info/update
+Content-Type: application/json
+
+{
+  "user_id": 12,
+  "user_name": "修改后的用户WUJI",
+  "password": "654321"
+}
+
+### 4. 删除用户
+DELETE http://localhost:8080/User_Info/delete/10
+
+
+# 分类模块（CategoryController）
+
+### 1. 新增分类
+POST http://localhost:8080/Category/add
+Content-Type: application/json
+
+{
+  "category_name": "餐饮支出"
+}
+
+### 2. 根据ID查询分类
+GET http://localhost:8080/Category/get/1
+Accept: application/json
+
+### 3. 修改分类
+PUT http://localhost:8080/Category/update
+Content-Type: application/json
+
+{
+  "category_id": 1,
+  "category_name": "饮食"
+}
+
+### 4. 删除分类
+DELETE http://localhost:8080/Category/delete/1
+
+# 账单模块（AccountController）
+
+### 1. 新增账单
+POST http://localhost:8080/Account/add
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "category_id": 1,
+  "money": 16.6,
+  "account_type": 1,
+  "mark": "午餐"
+}
+
+### 1. 新增账单
+POST http://localhost:8080/Account/add
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "category_id": 1,
+  "money": 13,
+  "account_type": 1,
+  "mark": "晚餐 双椒鸡炒面"
+}
+
+
+### 2. 根据用户ID查询账单列表
+GET http://localhost:8080/Account/list/1
+Accept: application/json
+
+### 3. 修改账单
+PUT http://localhost:8080/Account/update
+Content-Type: application/json
+
+{
+  "account_id": 1,
+  "user_id": 1,
+  "category_id": 2,
+  "money": 299.9,
+  "mark": "晚餐消费修改"
+}
+
+### 4. 删除账单
+DELETE http://localhost:8080/Account/delete/2

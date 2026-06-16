@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.springbootdemo.Mapper.CategoryMapper">
+    <!--增-->
+    <insert id="insert">
+        insert into Category (category_name)
+        values (#{category_name})
+    </insert>
+    <!--删-->
+    <delete id="delete">
+        delete from Category where category_id=#{category_id}
+    </delete>
+    <!--改-->
+    <update id="update">
+        update Category
+        set category_name=#{category_name}
+        where category_id=#{category_id}
+    </update>
+    <!--查-->
+    <select id="selectByCategoryID" resultType="com.example.springbootdemo.entity.Category">
+        select category_id,category_name
+        from Category
+        where category_id=#{category_id}
+    </select>
+
+</mapper>
